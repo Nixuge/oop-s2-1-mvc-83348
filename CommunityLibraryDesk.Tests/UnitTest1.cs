@@ -38,7 +38,7 @@ public class UnitTest1 {
         var newLoan = new Loan { BookId = 1, MemberId = 2 };
         await controller.Create(newLoan);
         
-        Assert.Contains("This book is currently on loan", controller.ModelState[""]?.Errors[0].ErrorMessage);
+        Assert.Contains("This book is loaned", controller.ModelState[""]?.Errors[0].ErrorMessage);
     }
     
     [Fact]
