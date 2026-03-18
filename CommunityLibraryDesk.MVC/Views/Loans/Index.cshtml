@@ -1,0 +1,49 @@
+@model IEnumerable<CommunityLibraryDesk.Domain.Models.Loan>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Loan Records</h2>
+        <a asp-action="Create" class="btn btn-success">Loan a book</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Book</th>
+                        <th>Member</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="ps-4"><strong>@item.Book?.Title</strong></td>
+                            <td>@item.Member?.FullName</td>
+                            <td>@item.DueDate.ToShortDateString()</td>
+                            <td>
+                                @if (item.ReturnedDate.HasValue) {
+                                    <span class="badge bg-success">Returned</span>
+                                } else if (item.DueDate < DateTime.Now) {
+                                    <span class="badge bg-danger">Overdue</span>
+                                } else {
+                                    <span class="badge bg-warning text-dark">Active</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                @if (!item.ReturnedDate.HasValue) {
+                                    <form asp-action="Return" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-primary">Set Returned</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
